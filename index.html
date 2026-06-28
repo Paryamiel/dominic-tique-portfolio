@@ -10,6 +10,24 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
+
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-ring">
+                <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" class="loader-track"/>
+                    <circle cx="50" cy="50" r="45" class="loader-progress"/>
+                </svg>
+            </div>
+            <p class="loader-text">&lt;DT /&gt;</p>
+            <p class="loader-sub">Loading portfolio...</p>
+        </div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
@@ -18,6 +36,8 @@
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#skills" class="nav-link">Skills</a></li>
                 <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#tech-stack" class="nav-link">Tech Stack</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
             <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
                 <span></span>
@@ -30,6 +50,7 @@
     <!-- Hero Section -->
     <section class="hero" id="hero">
         <div class="hero-bg-grid"></div>
+        <div class="hero-particles" id="heroParticles"></div>
         <div class="hero-content">
             <div class="hero-image-wrapper reveal">
                 <div class="hero-image-ring"></div>
@@ -41,7 +62,7 @@
                 <p class="hero-tagline">Computer Science Student &amp; Front-End Developer</p>
                 <div class="hero-cta">
                     <a href="#projects" class="btn btn-primary">View My Work</a>
-                    <a href="#about" class="btn btn-outline">About Me</a>
+                    <a href="#contact" class="btn btn-outline">Get In Touch</a>
                 </div>
             </div>
         </div>
@@ -153,10 +174,17 @@
                 <h2 class="section-title">My <span class="text-accent">Projects</span></h2>
                 <div class="section-line"></div>
             </div>
-            <div class="projects-grid">
+            <!-- Filter Tabs -->
+            <div class="project-filters reveal">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="java">Java</button>
+                <button class="filter-btn" data-filter="web">Web Dev</button>
+                <button class="filter-btn" data-filter="design">Design</button>
+            </div>
+            <div class="projects-grid" id="projectsGrid">
 
                 <!-- Project 1 -->
-                <div class="project-card reveal">
+                <div class="project-card reveal" data-category="java">
                     <div class="project-year">2024</div>
                     <div class="project-icon">&#127918;</div>
                     <h3 class="project-title">CCS Quest — Java 2D Platformer Game</h3>
@@ -174,7 +202,7 @@
                 </div>
 
                 <!-- Project 2 -->
-                <div class="project-card reveal">
+                <div class="project-card reveal" data-category="web">
                     <div class="project-year">2025</div>
                     <div class="project-icon">&#128203;</div>
                     <h3 class="project-title">Magical Desenyos — Offline Event Management System</h3>
@@ -194,7 +222,7 @@
                 </div>
 
                 <!-- Project 3 -->
-                <div class="project-card reveal">
+                <div class="project-card reveal" data-category="web design">
                     <div class="project-year">2025</div>
                     <div class="project-icon">&#128722;</div>
                     <h3 class="project-title">WishCart — Web-Based Universal Shopping Organizer</h3>
@@ -217,6 +245,177 @@
         </div>
     </section>
 
+    <!-- Tech Stack Section -->
+    <section class="section tech-stack" id="tech-stack">
+        <div class="container">
+            <div class="section-header reveal">
+                <p class="section-label">Powered By</p>
+                <h2 class="section-title">Tech <span class="text-accent">Stack</span></h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="tech-grid reveal">
+                <div class="tech-card" data-tilt>
+                    <div class="tech-icon-wrap">
+                        <svg viewBox="0 0 48 48" class="tech-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 6L6 42L24 38L42 42L40 6L24 2L8 6Z" stroke="currentColor" stroke-width="2"/>
+                            <text x="24" y="28" text-anchor="middle" fill="currentColor" font-size="10" font-weight="bold" font-family="monospace">&lt;/&gt;</text>
+                        </svg>
+                    </div>
+                    <h4 class="tech-name">HTML5</h4>
+                    <p class="tech-desc">Semantic structure &amp; markup</p>
+                </div>
+                <div class="tech-card" data-tilt>
+                    <div class="tech-icon-wrap">
+                        <svg viewBox="0 0 48 48" class="tech-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="6" y="6" width="36" height="36" rx="4" stroke="currentColor" stroke-width="2"/>
+                            <path d="M14 20H34M14 28H28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h4 class="tech-name">CSS3</h4>
+                    <p class="tech-desc">Styling, Grid, animations</p>
+                </div>
+                <div class="tech-card" data-tilt>
+                    <div class="tech-icon-wrap">
+                        <svg viewBox="0 0 48 48" class="tech-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="6" y="8" width="36" height="28" rx="3" stroke="currentColor" stroke-width="2"/>
+                            <path d="M16 44L20 36H28L32 44" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                            <text x="24" y="26" text-anchor="middle" fill="currentColor" font-size="8" font-weight="bold" font-family="monospace">JS</text>
+                        </svg>
+                    </div>
+                    <h4 class="tech-name">JavaScript</h4>
+                    <p class="tech-desc">Interactivity &amp; DOM</p>
+                </div>
+                <div class="tech-card" data-tilt>
+                    <div class="tech-icon-wrap">
+                        <svg viewBox="0 0 48 48" class="tech-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="2"/>
+                            <path d="M16 16L32 32M32 16L16 32" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+                            <circle cx="24" cy="24" r="6" fill="currentColor" opacity="0.2"/>
+                        </svg>
+                    </div>
+                    <h4 class="tech-name">GitHub Pages</h4>
+                    <p class="tech-desc">Static hosting &amp; CDN</p>
+                </div>
+                <div class="tech-card" data-tilt>
+                    <div class="tech-icon-wrap">
+                        <svg viewBox="0 0 48 48" class="tech-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="6" y="10" width="36" height="28" rx="3" stroke="currentColor" stroke-width="2"/>
+                            <path d="M6 18H42" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="12" cy="14" r="1.5" fill="currentColor"/>
+                            <circle cx="18" cy="14" r="1.5" fill="currentColor"/>
+                            <circle cx="24" cy="14" r="1.5" fill="currentColor"/>
+                            <path d="M14 28L20 24L26 30L34 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h4 class="tech-name">Web3Forms</h4>
+                    <p class="tech-desc">Email API service</p>
+                </div>
+                <div class="tech-card" data-tilt>
+                    <div class="tech-icon-wrap">
+                        <svg viewBox="0 0 48 48" class="tech-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M24 4L6 14V34L24 44L42 34V14L24 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                            <text x="24" y="28" text-anchor="middle" fill="currentColor" font-size="9" font-weight="bold" font-family="monospace">Git</text>
+                        </svg>
+                    </div>
+                    <h4 class="tech-name">Git</h4>
+                    <p class="tech-desc">Version control</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-header reveal">
+                <p class="section-label">Let's Connect</p>
+                <h2 class="section-title">Get In <span class="text-accent">Touch</span></h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="contact-wrapper reveal">
+                <div class="contact-info">
+                    <h3 class="contact-heading">Have a question or want to work together?</h3>
+                    <p class="contact-text">
+                        I'm currently seeking an OJT position and am open to collaboration opportunities.
+                        Feel free to reach out using the form. Your message will be sent directly to my email
+                        through Web3Forms, a secure email API service.
+                    </p>
+                    <div class="contact-features">
+                        <div class="contact-feature">
+                            <span class="feature-icon">&#9889;</span>
+                            <div>
+                                <strong>Fast Delivery</strong>
+                                <p>Messages sent via Web3Forms API</p>
+                            </div>
+                        </div>
+                        <div class="contact-feature">
+                            <span class="feature-icon">&#128274;</span>
+                            <div>
+                                <strong>Secure</strong>
+                                <p>End-to-end encrypted transmission</p>
+                            </div>
+                        </div>
+                        <div class="contact-feature">
+                            <span class="feature-icon">&#9881;</span>
+                            <div>
+                                <strong>Real-time Validation</strong>
+                                <p>Client-side form verification</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="7ebd26a4-d3f9-4acc-8fd3-d61d91e58f0f">
+                    <input type="hidden" name="subject" value="Portfolio Contact — Dominic Tique">
+                    <input type="hidden" name="from_name" value="Portfolio Contact Form">
+                    <!-- Honeypot for spam -->
+                    <input type="checkbox" name="botcheck" class="hidden" style="display:none">
+
+                    <div class="form-group">
+                        <label for="name" class="form-label">Full Name <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" class="form-input" placeholder="John Doe" required autocomplete="name">
+                        <span class="form-error" id="nameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" class="form-input" placeholder="john@example.com" required autocomplete="email">
+                        <span class="form-error" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject" class="form-label">Subject <span class="required">*</span></label>
+                        <input type="text" id="subject" name="subject" class="form-input" placeholder="OJT Inquiry" required>
+                        <span class="form-error" id="subjectError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" class="form-label">Message <span class="required">*</span></label>
+                        <textarea id="message" name="message" class="form-input form-textarea" placeholder="Tell me about your project or opportunity..." rows="5" required></textarea>
+                        <div class="textarea-footer">
+                            <span class="form-error" id="messageError"></span>
+                            <span class="char-count" id="charCount">0 / 1000</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+                        <span class="btn-text">Send Message</span>
+                        <span class="btn-loader hidden">
+                            <svg class="spinner" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="31.4 31.4" stroke-linecap="round"/></svg>
+                            Sending...
+                        </span>
+                    </button>
+
+                    <!-- Success / Error Messages -->
+                    <div class="form-message hidden" id="formMessage">
+                        <div class="form-message-icon"></div>
+                        <div class="form-message-text"></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
@@ -224,6 +423,13 @@
             <p class="footer-sub">Computer Science Student &amp; Front-End Developer</p>
         </div>
     </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
 
     <script src="js/main.js"></script>
 </body>
