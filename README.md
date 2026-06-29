@@ -2,67 +2,141 @@
 
 ## Description
 
-A professional personal portfolio website built from scratch using **HTML**, **CSS**, and **JavaScript**. This project serves as an online profile showcasing my identity, skills, leadership background, and academic projects as a 4th-year Computer Science student.
+A professional personal portfolio website originally built with vanilla HTML, CSS, and JavaScript. This branch (**feature/react-vercel-migration**) converts the entire project into a **React** application using **Vite** as the build tool, deployed and hosted on **Vercel**.
 
-The website features a sleek **black and red motif** with a modern, minimalist design aesthetic. Originally built as a static profile (Midterm Activity 1), this improved version (Midterm Activity 2) adds dynamic functionality including a contact form powered by the **Web3Forms email API**, interactive project filtering, a loading screen, scroll progress tracking, and a dedicated tech stack section.
+The website features a sleek **black and red motif** with a modern, minimalist design aesthetic. It includes scroll-triggered reveal animations, animated stat counters, a responsive mobile navigation, dynamic project filtering, a contact form powered by **Web3Forms** email API, and a smooth user experience across all screen sizes.
 
 ## Purpose
 
 This portfolio was created to:
 
-- **Establish a professional online presence** that highlights my technical skills and project experience.
+- **Establish a professional online presence** that highlights technical skills and project experience.
 - **Serve as a living resume** for potential OJT (On-the-Job Training) employers and collaborators.
 - **Demonstrate front-end development proficiency** through the website's own design and implementation.
-- **Document my academic journey** including leadership roles and key projects built during my Computer Science studies.
-- **Showcase integration with external APIs** (Web3Forms) to demonstrate ability to connect front-end applications to cloud services.
+- **Document my academic journey** including leadership roles and key projects.
+- **Showcase integration with external APIs** (Web3Forms) and modern tooling (React, Vite, Vercel).
 
-## Features (Improved Branch)
+## Tech Stack
 
-### Original Features
-- Fully responsive design (mobile, tablet, desktop)
-- Scroll-triggered reveal animations via Intersection Observer API
-- Animated stat counters with eased timing
-- Fixed navigation bar with scroll-aware background transition
-- Mobile hamburger menu with smooth open/close animation
-- Active navigation link highlighting based on scroll position
+| Technology | Purpose |
+|-----------|---------|
+| **React 19** | Component-based UI library |
+| **Vite 8** | Build tool and development server |
+| **Web3Forms API** | Cloud email service for contact form |
+| **Vercel** | Deployment and hosting platform |
+| **GitHub** | Version control and source code management |
+| **Google Fonts** | Inter + JetBrains Mono typography |
 
-### New Features Added
-- **Loading screen** — Animated SVG ring spinner with fade-out transition on page load
-- **Scroll progress bar** — Red gradient progress indicator fixed at the top of the viewport
-- **Hero floating particles** — CSS-animated particles rising through the hero section
-- **Project filtering** — Dynamic filter tabs (All, Java, Web Dev, Design) with fade transitions
-- **Tech Stack section** — Visual grid displaying the technologies powering this portfolio
-- **Contact form with Web3Forms** — Fully functional email form with real-time validation, character counter, loading states, and success/error feedback
-- **Back-to-top button** — Floating button that appears on scroll with smooth scroll-to-top
-- **Form validation** — Client-side validation on blur and on submit with visual success/error states
-- **Enhanced micro-interactions** — Additional hover effects and transition polish throughout
+## Project Structure
 
-## Technologies Used
+```
+dominic-tique-portfolio/
+├── public/
+│   └── profile.png          # Profile image (static asset)
+├── src/
+│   ├── components/
+│   │   ├── About.jsx         # Bio and animated statistics
+│   │   ├── BackToTop.jsx     # Floating scroll-to-top button
+│   │   ├── Contact.jsx       # Web3Forms contact form with validation
+│   │   ├── Footer.jsx        # Site footer
+│   │   ├── Hero.jsx          # Hero section with particles
+│   │   ├── Loader.jsx        # Loading screen animation
+│   │   ├── Navbar.jsx        # Responsive navigation bar
+│   │   ├── Projects.jsx      # Filterable project cards
+│   │   ├── RevealOnScroll.jsx # Intersection Observer wrapper
+│   │   ├── ScrollProgress.jsx # Scroll progress bar
+│   │   ├── Skills.jsx        # Categorized skill tags
+│   │   └── TechStack.jsx     # Tech stack grid section
+│   ├── App.jsx             # Root component
+│   ├── main.jsx            # React entry point
+│   └── index.css           # Global styles
+├── .env                  # Environment variables (GIT IGNORED)
+├── .env.example          # Environment variable template
+├── .gitignore            # Git ignore rules
+├── index.html            # Vite HTML entry point
+├── package.json          # Dependencies and scripts
+├── vite.config.js         # Vite configuration
+└── README.md             # This file
+```
 
-- **HTML5** — Semantic markup, form elements, inline SVG graphics
-- **CSS3** — Custom properties, Grid, Flexbox, animations, media queries, backdrop-filter
-- **JavaScript (ES6+)** — DOM manipulation, Intersection Observer, Fetch API, async/await, event handling, form validation
-- **Web3Forms API** — Cloud email service for contact form submission
-- **GitHub Pages** — Static site hosting and deployment
-- **Git** — Version control with branching (main → feature/improved-profile)
+## Features
 
-## Sections
+- **React Components** — All sections converted into modular, reusable React components
+- **Loading Screen** — Animated SVG ring spinner with fade-out transition
+- **Scroll Progress Bar** — Red gradient progress indicator fixed at the top
+- **Hero Floating Particles** — CSS-animated particles generated via React useMemo
+- **Project Filtering** — Dynamic filter tabs (All, Java, Web Dev, Design) using React state
+- **Animated Stat Counters** — Intersection Observer + requestAnimationFrame in React
+- **Scroll Reveal Animations** — Reusable RevealOnScroll wrapper component
+- **Contact Form (Web3Forms)** — Full form with real-time validation, character counter, loading states, success/error feedback
+- **Environment Variables** — API key stored securely in `.env` (not committed to Git)
+- **Back-to-Top Button** — Floating button with scroll-aware visibility
+- **Fully Responsive** — Mobile hamburger menu, responsive grid layouts
 
-1. **Hero** — Profile photo, name, call-to-action buttons, floating particles
-2. **About Me** — Bio and key statistics (projects, technologies, years of study, leadership)
-3. **Skills** — Categorized skill tags (Development, Design & Tools, Soft Skills)
-4. **Projects** — Filterable project cards with roles, descriptions, and tech stacks
-   - CCS Quest — Java 2D Platformer Game (2024)
-   - Magical Desenyos — Offline Event Management System (2025)
-   - WishCart — Web-Based Universal Shopping Organizer (2025)
-5. **Tech Stack** — Visual grid of technologies powering this portfolio
-6. **Contact** — Web3Forms-powered contact form with validation and feedback
+## Environment Variables
+
+Copy `.env.example` to `.env` and fill in your values:
+
+```bash
+cp .env.example .env
+```
+
+| Variable | Description |
+|----------|-------------|
+| `VITE_WEB3FORMS_KEY` | Your Web3Forms access key from [web3forms.com](https://web3forms.com/) |
+
+## Getting Started
+
+### Prerequisites
+- Node.js 18+
+- npm or yarn
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/Paryamiel/dominic-tique-portfolio.git
+cd dominic-tique-portfolio
+
+# Checkout this branch
+git checkout feature/react-vercel-migration
+
+# Install dependencies
+npm install
+
+# Set up environment variables
+cp .env.example .env
+# Edit .env with your Web3Forms access key
+
+# Start development server
+npm run dev
+```
+
+### Build for Production
+
+```bash
+npm run build
+npm run preview
+```
+
+## Deployment on Vercel
+
+This project is configured for one-click deployment on Vercel:
+
+1. Push this branch to GitHub
+2. Go to [vercel.com](https://vercel.com) and import the repository
+3. Select the `feature/react-vercel-migration` branch
+4. Vercel auto-detects Vite — no configuration needed
+5. Add `VITE_WEB3FORMS_KEY` in Vercel Project Settings → Environment Variables
+6. Deploy
 
 ## Git Branching
 
-This project uses Git branching for version control:
-- `main` — Original static portfolio (Midterm Activity 1)
-- `feature/improved-profile` — Enhanced dynamic portfolio (Midterm Activity 2)
+| Branch | Description |
+|--------|-------------|
+| `main` | Original static HTML/CSS/JS portfolio (Midterm Activity 1) |
+| `feature/improved-profile` | Enhanced with Web3Forms contact form (Midterm Activity 2) |
+| `feature/react-vercel-migration` | Full React + Vite conversion, deployed on Vercel |
 
 ## Author
 
